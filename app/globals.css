@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colori MetàHodos */
+  --color-orange: #F89F5A;
+  --color-pink: #EF6F6C;
+  --color-green: #8CC63F;
+  --color-gray-dark: #3C3C3C;
+  --color-gray-medium: #4A4A4A;
+  --color-gray-light: #F5F5F5;
+  --color-gray-border: #E0E0E0;
+  --color-white: #FFFFFF;
+
+  /* Font */
+  --font-headings: 'Saira Condensed', sans-serif;
+  --font-body: 'Lato', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 60px;
+  --spacing-section: 80px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-pill: 30px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.1);
+  --shadow-button: 0 4px 12px rgba(248, 159, 90, 0.3);
+
+  /* Transitions */
+  --transition: 0.3s ease;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-body);
+  color: var(--color-gray-dark);
+  background-color: var(--color-white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Utility classes */
+@layer components {
+  .btn-primary {
+    @apply bg-brand-orange text-white font-headings text-lg font-semibold uppercase tracking-wide;
+    @apply px-10 py-4 rounded-pill border-none cursor-pointer;
+    @apply shadow-button transition-all duration-300;
+    @apply hover:bg-[#FDB175] hover:-translate-y-0.5 hover:shadow-button-hover;
+    @apply active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-white font-headings text-lg font-semibold uppercase tracking-wide;
+    @apply px-10 py-4 rounded-pill border-2 border-white/30 cursor-pointer;
+    @apply transition-all duration-300;
+    @apply hover:bg-white/10 hover:border-white;
+  }
+
+  .card {
+    @apply bg-white rounded-card p-8 shadow-card transition-all duration-300;
+    @apply hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .title-with-line {
+    @apply font-headings text-4xl md:text-5xl font-bold uppercase text-brand-gray-dark;
+    @apply relative inline-block pb-2;
+  }
+
+  .title-underline {
+    @apply absolute bottom-0 left-0 w-full h-1 rounded-full;
+  }
+
+  .title-underline-orange {
+    @apply bg-brand-orange;
+  }
+
+  .title-underline-pink {
+    @apply bg-brand-pink;
+  }
+
+  .title-underline-green {
+    @apply bg-brand-green;
+  }
+
+  .brand-dots {
+    @apply flex gap-3 justify-center my-8;
+  }
+
+  .dot {
+    @apply w-5 h-5 rounded-full;
+  }
+
+  .dot-pink {
+    @apply bg-brand-pink;
+  }
+
+  .dot-orange {
+    @apply bg-brand-orange;
+  }
+
+  .dot-green {
+    @apply bg-brand-green;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-orange);
+  color: white;
+}
